@@ -315,9 +315,12 @@ const urlInput = $('#url'),
   quoteNote = $('#link .fine')
 const picture = (g) => '<img alt="" src="' + assets[g[3]] + '">'
 function offer(g, serial) {
+  const src = String(serial) === String(g[1])
+    ? assets[g[3]]
+    : 'https://nft.fragment.com/gift/' + slug(g).toLowerCase() + '-' + serial + '.webp'
   const line =
     '<div class="line">' +
-    picture(g) +
+    '<img alt="" referrerpolicy="no-referrer">' +
     '<span>' +
     g[0] +
     '<small>#' +
@@ -326,6 +329,17 @@ function offer(g, serial) {
     money(g[2]) +
     '</strong></div>'
   quote.innerHTML = $('#selected').innerHTML = line
+  for (const img of $$('#quote img, #selected img')) {
+    img.onerror = () => {
+      const link = document.createElement('a')
+      link.href = 'https://t.me/nft/' + slug(g) + '-' + serial
+      external(link)
+      link.textContent = 'NFT ↗'
+      link.title = 'Превью недоступно. Открыть подарок в Telegram'
+      img.replaceWith(link)
+    }
+    img.src = src
+  }
   next.href = '#payout'
   next.removeAttribute('target')
   next.setAttribute('aria-disabled', 'false')
