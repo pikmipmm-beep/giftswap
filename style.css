@@ -633,8 +633,13 @@ label,
 #price .fine {
   margin: 15px 0 0;
 }
+.lookup {
+  margin: -6px 0 12px;
+  padding-right: 14px;
+  color: #ddd;
+}
 .list {
-  height: 263px;
+  height: clamp(185px, 30vh, 300px);
   overflow: auto;
   scrollbar-width: thin;
   scrollbar-color: #fff5 transparent;
@@ -653,7 +658,25 @@ label,
   border-radius: 11px;
 }
 .row b {
+  white-space: nowrap;
   font-weight: 560;
+}
+.row span,
+.line span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.row:focus-visible {
+  outline-offset: -2px;
+}
+@media (max-width: 370px) {
+  #price .row {
+    padding-inline: 2px;
+    gap: 5px;
+  }
+  .line {
+    flex-wrap: wrap;
+  }
 }
 .amount {
   gap: 12px;
